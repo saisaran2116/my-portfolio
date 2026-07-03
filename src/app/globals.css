@@ -1,26 +1,136 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --font-serif: "Fraunces", serif;
+  --font-sans: "DM Sans", sans-serif;
+  
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  
+  --color-brassy: #CD7F32;
+  --color-sunburnt: #D44500;
+  
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+:root {
+  --background: #1A1110;
+  --foreground: #F4F0EC;
+  
+  --primary: #CD7F32;
+  --primary-foreground: #1A1110;
+  
+  --secondary: #2A2A2A;
+  --secondary-foreground: #F4F0EC;
+  
+  --accent: #D44500;
+  --accent-foreground: #F4F0EC;
+  
+  --muted: #343434;
+  --muted-foreground: #A1A1A1;
+  
+  --border: rgba(244, 240, 236, 0.1);
+  --input: rgba(244, 240, 236, 0.1);
+  --ring: #CD7F32;
+  
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased selection:bg-accent selection:text-accent-foreground;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif font-black tracking-tighter;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@layer components {
+  .brutalist-border {
+    @apply border-[3px] border-primary;
+  }
+
+  .hairline {
+    @apply border border-white/10;
+  }
+  
+  .cut-corner {
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 0 100%);
+  }
+  
+  /* Typography Utilities */
+  .type-display {
+    @apply font-serif text-6xl md:text-8xl lg:text-[10rem] leading-[0.85] tracking-tighter;
+  }
+  
+  .type-h1 {
+    @apply font-serif text-5xl md:text-7xl leading-tight tracking-tighter;
+  }
+  
+  .type-h2 {
+    @apply font-serif text-3xl md:text-5xl leading-tight tracking-tight;
+  }
+  
+  .type-body {
+    @apply font-sans text-base md:text-lg leading-relaxed font-light opacity-80;
+  }
+  
+  .type-caption {
+    @apply font-sans text-xs md:text-sm uppercase tracking-widest font-bold opacity-60;
+  }
+}
+
+@utility scrollbar-hidden {
+  &::-webkit-scrollbar {
+    display: none;
+  }
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@utility transition-subtle {
+  @apply transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)];
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  animation: marquee 40s linear infinite;
+}
+
+.hover-pause:hover {
+  animation-play-state: paused;
 }
