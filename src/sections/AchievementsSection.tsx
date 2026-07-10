@@ -96,7 +96,7 @@ export default function AchievementsSection() {
                     className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/50 transition-all duration-300 shrink-0 w-fit text-sm font-semibold text-white group-hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] relative z-10"
                   >
                     <GithubIcon />
-                    View Source
+                    View Repo
                   </a>
                 )}
               </div>
