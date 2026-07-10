@@ -92,7 +92,7 @@ function isBadge(url: string) {
 
 function TechItem({ tech }: { tech: Tech }) {
   return (
-    <div className="flex items-center gap-3 flex-shrink-0 px-4 py-2 rounded-xl"
+    <div className="flex items-center gap-3 flex-shrink-0 px-6 py-2.5 rounded-full border border-white/10"
       style={{ background: 'rgba(255,255,255,0.05)' }}>
       {isBadge(tech.icon) ? (
         <img src={tech.icon} alt={tech.label} className="h-5" loading="lazy" />
@@ -112,7 +112,7 @@ function MarqueeRow({ techs, dir }: { techs: Tech[]; dir: 'left' | 'right' }) {
 
   return (
     <div className="flex overflow-hidden w-full">
-      <div className={`flex ${animClass}`} style={{ willChange: 'transform' }}>
+      <div className={`flex gap-6 pr-6 ${animClass}`} style={{ willChange: 'transform' }}>
         {doubled.map((tech, i) => (
           <TechItem key={`${tech.label}-${i}`} tech={tech} />
         ))}
@@ -183,7 +183,7 @@ export default function ServicesSection() {
         {ROWS.map((row, i) => (
           <FadeIn key={row.category} delay={i * 0.08} y={20}>
             <div
-              className="flex items-center gap-0 py-4 sm:py-5"
+              className="flex items-center gap-0 py-6 sm:py-8"
               style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}
             >
               {/* Category label — fixed left */}
