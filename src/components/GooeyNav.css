@@ -93,26 +93,13 @@
 }
 
 .gooey-nav-container nav ul li.active {
-  color: black;
-  text-shadow: none;
 }
 
 .gooey-nav-container nav ul li.active::after {
-  opacity: 1;
-  transform: scale(1);
 }
 
 .gooey-nav-container .effect {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 0;
-  height: 0;
-  opacity: 1;
-  pointer-events: none;
-  display: grid;
-  place-items: center;
-  z-index: 1;
+  display: none !important;
 }
 
 .gooey-nav-container .effect.text {

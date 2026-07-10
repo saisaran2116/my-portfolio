@@ -2,7 +2,6 @@ import FadeIn from '../components/FadeIn';
 import ElectricBorder from '../components/ElectricBorder';
 
 interface Achievement {
-  icon: string;
   title: string;
   description: string;
   repoLink?: string;
@@ -16,29 +15,24 @@ const GithubIcon = () => (
 
 const ACHIEVEMENTS: Achievement[] = [
   {
-    icon: '🏆',
     title: 'Runner-Up - Omnitrix National Hackathon',
     description: 'Built "Sanjeevan", an innovative real-world solution and secured Runner-Up position among competing teams.',
     repoLink: 'https://github.com/AnuragTummapudi/Sanjeevani.git'
   },
   {
-    icon: '🏆',
     title: 'Runner-Up - CodeFusion Hackathon (RD Conclave 2026)',
     description: 'Developed "Vaaradhi AI", a real-time patient healthcare management system powered by AI agents.',
     repoLink: 'https://github.com/AnuragTummapudi/Vaaradhi-AI.git'
   },
   {
-    icon: '🚀',
     title: 'Hackathon Experience',
     description: 'Participated in 10+ hackathons, became finalist in 6+ competitions, and built multiple AI-driven and full-stack projects.'
   },
   {
-    icon: '💻',
     title: 'Full Stack Development Journey',
     description: 'Completed a 62-hour Full Stack Development course and built production-level web and mobile applications.'
   },
   {
-    icon: '🤖',
     title: 'AI & Innovation',
     description: 'Created AI-powered projects using LLMs, AI Agents, Gemini API, and modern software technologies.'
   }
@@ -69,47 +63,53 @@ export default function AchievementsSection() {
 
       <div className="w-full max-w-5xl flex flex-col gap-6 sm:gap-8">
         {ACHIEVEMENTS.map((item, i) => (
-          <FadeIn key={i} delay={i * 0.1} y={40} className="w-full">
-            <ElectricBorder
-              color="#5227FF"
-              speed={1.5}
-              chaos={0.15}
-              borderRadius={24}
-              className="w-full"
-            >
+          <FadeIn key={i} delay={i * 0.1} y={40} className="w-full relative group">
+            {/* Glowing backdrop layer */}
+            <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-[24px] blur-xl opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
+            
+            {/* Main Card */}
+            <ElectricBorder borderRadius={24} className="w-full transition-transform duration-500 hover:scale-[1.01]">
               <div
-                className="w-full rounded-[24px] p-6 sm:p-8 md:p-10 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8"
+                className="relative w-full h-full rounded-[24px] p-6 sm:p-8 md:p-10 flex flex-col gap-4 sm:gap-5 overflow-hidden"
                 style={{
-                  background: 'linear-gradient(180deg, rgba(20, 20, 20, 0.9) 0%, rgba(10, 10, 10, 0.9) 100%)',
-                  boxShadow: 'inset 0px 1px 1px rgba(255, 255, 255, 0.05)',
-                  border: '1px solid rgba(255,255,255,0.05)'
+                  background: 'rgba(10, 12, 16, 0.7)',
+                  backdropFilter: 'blur(20px)',
+                  boxShadow: '0 4px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1)'
                 }}
               >
-                <div className="text-4xl sm:text-5xl shrink-0 p-4 rounded-2xl" style={{ background: 'rgba(255,255,255,0.03)' }}>
-                  {item.icon}
-                </div>
-                <div className="flex flex-col gap-3 w-full sm:w-auto flex-1">
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-                    <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
-                      {item.title}
-                    </h3>
-
-                    {item.repoLink && (
-                      <a
-                        href={item.repoLink}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 hover:bg-white/10 border border-white/10 transition-colors shrink-0 w-fit text-sm font-medium text-white/90"
-                      >
-                        <GithubIcon />
-                        View Repo
-                      </a>
-                    )}
+              {/* Top Accent Line */}
+              <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-cyan-500/0 via-cyan-400 to-purple-500/0 opacity-50 group-hover:opacity-100 transition-opacity duration-500" />
+              
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  {/* Futuristic glowing dot instead of big icon */}
+                  <div className="relative flex items-center justify-center shrink-0 w-3 h-3">
+                    <div className="absolute w-full h-full bg-cyan-400 rounded-full animate-ping opacity-60" />
+                    <div className="relative w-1.5 h-1.5 bg-cyan-300 rounded-full" />
                   </div>
-                  <p className="text-[#A0A0A0] text-sm sm:text-base leading-relaxed">
-                    {item.description}
-                  </p>
+                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight drop-shadow-md">
+                    {item.title}
+                  </h3>
                 </div>
+
+                {item.repoLink && (
+                  <a
+                    href={item.repoLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/5 hover:bg-cyan-500/20 border border-white/10 hover:border-cyan-500/50 transition-all duration-300 shrink-0 w-fit text-sm font-semibold text-white group-hover:shadow-[0_0_15px_rgba(34,211,238,0.3)] relative z-10"
+                  >
+                    <GithubIcon />
+                    View Source
+                  </a>
+                )}
+              </div>
+              
+              <div className="pl-7">
+                <p className="text-[#94a3b8] text-base sm:text-lg leading-relaxed font-light">
+                  {item.description}
+                </p>
+              </div>
               </div>
             </ElectricBorder>
           </FadeIn>

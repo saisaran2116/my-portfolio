@@ -163,6 +163,8 @@ export default function AboutSection() {
             position={[0, 0, 12.5]}
             gravity={[0, -40, 0]}
             frontImage="/avatar.png"
+            backImage="/card-back.svg"
+            lanyardImage="/lanyard-pattern.svg"
             imageFit="cover"
           />
         </FadeIn>

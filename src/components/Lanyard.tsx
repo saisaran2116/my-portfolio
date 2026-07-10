@@ -192,12 +192,7 @@ function Band({
     [0, 1.5, 0]
   ]);
 
-  useEffect(() => {
-    if (hovered) {
-      document.body.style.cursor = dragged ? 'grabbing' : 'grab';
-      return () => void (document.body.style.cursor = 'auto');
-    }
-  }, [hovered, dragged]);
+  // Cursor override removed to allow TargetCursor to work alone
 
   useFrame((state, delta) => {
     if (dragged) {
@@ -205,7 +200,16 @@ function Band({
       dir.copy(vec).sub(state.camera.position).normalize();
       vec.add(dir.multiplyScalar(state.camera.position.length()));
       [card, j1, j2, j3, fixed].forEach(ref => ref.current?.wakeUp());
-      card.current?.setNextKinematicTranslation({ x: vec.x - dragged.x, y: vec.y - dragged.y, z: vec.z - dragged.z });
+      
+      let nextPos = new THREE.Vector3(vec.x - dragged.x, vec.y - dragged.y, vec.z - dragged.z);
+      if (fixed.current) {
+        const fixedTrans = fixed.current.translation();
+        if (nextPos.distanceTo(fixedTrans) > 5) {
+          const dirFixed = nextPos.clone().sub(fixedTrans).normalize();
+          nextPos = new THREE.Vector3().copy(fixedTrans).add(dirFixed.multiplyScalar(5));
+        }
+      }
+      card.current?.setNextKinematicTranslation(nextPos);
     }
     if (fixed.current) {
       [j1, j2].forEach(ref => {
