@@ -1,7 +1,6 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import FadeIn from '../components/FadeIn';
-import Shuffle from '../components/Shuffle';
 import LiveProjectButton from '../components/LiveProjectButton';
 
 interface ProjectData {
@@ -64,8 +63,8 @@ function ProjectCard({ project, index }: { project: ProjectData; index: number }
     >
       <motion.div
         ref={containerRef}
-        style={{ scale, background: '#0C0C0C' }}
-        className={`w-full h-full ${BORDER_RADIUS} border-2 border-[#D7E2EA] p-4 sm:p-6 md:p-8 flex flex-col gap-4 md:gap-6`}
+        style={{ scale }}
+        className={`w-full h-full ${BORDER_RADIUS} border-2 border-[#D7E2EA] bg-[#0a0b0e] p-4 sm:p-6 md:p-8 flex flex-col gap-4 md:gap-6`}
       >
         {/* Top row: number / category / name / CTA */}
         <div className="flex flex-wrap items-center gap-3 md:gap-5">
@@ -139,23 +138,23 @@ export default function ProjectsSection() {
       className="relative -mt-10 sm:-mt-12 md:-mt-14 z-10
         rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px]
         px-5 sm:px-8 md:px-10 pt-20 sm:pt-24 md:pt-32 pb-32"
-      style={{ background: '#0C0C0C' }}
+      style={{ background: 'transparent' }}
     >
       {/* Heading */}
-      <FadeIn delay={0} y={40} className="w-full flex justify-center">
-        <Shuffle
-          text="Project"
-          shuffleDirection="up"
-          duration={0.4}
-          animationMode="random"
-          shuffleTimes={2}
-          ease="power3.out"
-          stagger={0.03}
-          tag="h2"
-          className="font-black uppercase leading-none tracking-tight text-center mb-16 sm:mb-20 md:mb-24"
-          style={{ fontSize: 'clamp(3rem, 12vw, 160px)', color: '#D7E2EA' }}
-        />
-      </FadeIn>
+      <div className="flex items-end justify-center overflow-hidden w-full mb-16 sm:mb-20 md:mb-24">
+        <FadeIn delay={0} y={40} className="w-full flex justify-center">
+          <h2
+            className="hero-heading font-black uppercase leading-[0.8] tracking-tighter select-none"
+            style={{
+              fontSize: 'clamp(3.5rem, 13vw, 13rem)',
+              display: 'inline-block',
+              paddingBottom: '20px'
+            }}
+          >
+            PROJECTS
+          </h2>
+        </FadeIn>
+      </div>
 
       {/* Sticky-stacking cards */}
       <div className="flex flex-col gap-5">

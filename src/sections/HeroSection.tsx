@@ -1,6 +1,6 @@
 import FadeIn from '../components/FadeIn';
 import GooeyNav from '../components/GooeyNav';
-import PixelSnow from '../components/PixelSnow';
+import LightRays from '../components/LightRays';
 
 const navLinks = ['About', 'Stack', 'Projects', 'Achievements', 'Contact'];
 
@@ -16,23 +16,22 @@ export default function HeroSection() {
 
   return (
     <section
-      className="relative h-[100dvh] flex flex-col overflow-x-clip"
-      style={{ background: '#0C0C0C' }}
+      className="relative h-[100dvh] flex flex-col overflow-x-clip bg-transparent"
     >
-      {/* ── PixelSnow canvas — full screen background ── */}
+      {/* ── LightRays — local hero background ── */}
       <div
-        className="absolute inset-0 z-0"
-        style={{ pointerEvents: 'none' }}
+        className="absolute inset-0 z-0 pointer-events-none"
       >
-        <PixelSnow
-          color="#ffffff"
-          flakeSize={0.015}
-          minFlakeSize={1.5}
-          pixelResolution={200}
-          speed={1.5}
-          density={0.35}
-          direction={125}
-          brightness={1}
+        <LightRays
+          raysOrigin="top-center"
+          raysColor="#00ffff"
+          raysSpeed={1.5}
+          lightSpread={0.8}
+          rayLength={1.2}
+          followMouse={true}
+          mouseInfluence={0.1}
+          noiseAmount={0.1}
+          distortion={0.05}
         />
       </div>
 

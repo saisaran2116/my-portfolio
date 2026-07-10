@@ -215,7 +215,13 @@ const ElectricBorder = ({
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.scale(dpr, dpr);
 
-      ctx.strokeStyle = color;
+      ctx.globalAlpha = 0.7;
+      const gradient = ctx.createLinearGradient(0, 0, width, height);
+      gradient.addColorStop(0, '#00E5FF'); // Neon Cyan
+      gradient.addColorStop(0.33, '#00FFFF'); // Electric Cyan
+      gradient.addColorStop(0.66, '#00F5D4'); // Aqua Mint
+      gradient.addColorStop(1, '#00BFFF'); // Deep Glow Cyan
+      ctx.strokeStyle = gradient;
       ctx.lineWidth = 1;
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';

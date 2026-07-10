@@ -1,5 +1,4 @@
 import FadeIn from '../components/FadeIn';
-import Shuffle from '../components/Shuffle';
 
 interface Tech {
   label: string;
@@ -126,7 +125,7 @@ export default function ServicesSection() {
   return (
     <section
       id="stack"
-      className="relative bg-[#0C0C0C]
+      className="relative
         rounded-t-[40px] sm:rounded-t-[50px] md:rounded-t-[60px]
         px-0 py-20 sm:py-24 md:py-32 overflow-hidden"
     >
@@ -144,15 +143,7 @@ export default function ServicesSection() {
         {/* Giant animated "STACK" — each letter staggers in */}
         <div className="flex items-end justify-center overflow-hidden">
           <FadeIn delay={0.1} y={80} className="w-full flex justify-center">
-            <Shuffle
-              text="STACK"
-              shuffleDirection="up"
-              duration={0.4}
-              animationMode="random"
-              shuffleTimes={2}
-              ease="power3.out"
-              stagger={0.03}
-              tag="h2"
+            <h2
               className="font-black uppercase leading-none tracking-tighter select-none"
               style={{
                 fontSize: 'clamp(5rem, 22vw, 22rem)',
@@ -161,7 +152,9 @@ export default function ServicesSection() {
                 lineHeight: 1,
                 opacity: 0.8,
               }}
-            />
+            >
+              STACK
+            </h2>
           </FadeIn>
         </div>
 

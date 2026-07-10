@@ -1,101 +1,171 @@
+import { useState, useEffect } from 'react';
 import FadeIn from '../components/FadeIn';
-import AnimatedText from '../components/AnimatedText';
-import Shuffle from '../components/Shuffle';
-import ContactButton from '../components/ContactButton';
+import Lanyard from '../components/Lanyard';
+import { MapPin, GraduationCap, Code2, Globe } from 'lucide-react';
 
-const ABOUT_TEXT =
-  "I'm Gaddanti Sai Saran, a Computer Science student specializing in AI & Future Technologies at SRM University AP. I build intelligent AI systems, scalable full-stack applications, and innovative digital products that solve real-world problems.";
-
-const DECORATIONS = [
-  {
-    src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/moon_icon.11395d36.png',
-    alt: 'Moon icon',
-    posClass: 'top-[4%] left-[1%] sm:left-[2%] md:left-[4%]',
-    sizeClass: 'w-[120px] sm:w-[160px] md:w-[210px]',
-    fadeX: -80,
-    fadeDelay: 0.1,
-  },
-  {
-    src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/p59_1.4659672e.png',
-    alt: '3D object',
-    posClass: 'bottom-[8%] left-[3%] sm:left-[6%] md:left-[10%]',
-    sizeClass: 'w-[100px] sm:w-[140px] md:w-[180px]',
-    fadeX: -80,
-    fadeDelay: 0.25,
-  },
-  {
-    src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/lego_icon-1.703bb594.png',
-    alt: 'Lego icon',
-    posClass: 'top-[4%] right-[1%] sm:right-[2%] md:right-[4%]',
-    sizeClass: 'w-[120px] sm:w-[160px] md:w-[210px]',
-    fadeX: 80,
-    fadeDelay: 0.15,
-  },
-  {
-    src: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png',
-    alt: '3D group',
-    posClass: 'bottom-[8%] right-[3%] sm:right-[6%] md:right-[10%]',
-    sizeClass: 'w-[130px] sm:w-[170px] md:w-[220px]',
-    fadeX: 80,
-    fadeDelay: 0.3,
-  },
+const roles = [
+  "> Agentic AI Engineer_",
+  "> Full Stack Developer_",
+  "> Mobile App Developer_",
+  "> MERN Stack Developer_"
 ];
+
+const Typewriter = () => {
+  const [currentRole, setCurrentRole] = useState(0);
+  const [currentText, setCurrentText] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [typingSpeed, setTypingSpeed] = useState(100);
+
+  useEffect(() => {
+    const role = roles[currentRole];
+
+    if (isDeleting) {
+      if (currentText === "> ") {
+        setIsDeleting(false);
+        setCurrentRole((prev) => (prev + 1) % roles.length);
+        setTypingSpeed(100);
+      } else {
+        setTimeout(() => {
+          setCurrentText(currentText.slice(0, -1));
+        }, 30); // Faster delete
+      }
+    } else {
+      if (currentText === role) {
+        setTimeout(() => setIsDeleting(true), 2500); // Pause before delete
+      } else {
+        setTimeout(() => {
+          setCurrentText(role.slice(0, currentText.length + 1));
+        }, typingSpeed);
+      }
+    }
+  }, [currentText, isDeleting, currentRole, typingSpeed]);
+
+  return (
+    <span className="text-cyan-400 font-mono text-lg sm:text-[22px] font-bold tracking-tight h-8 block mt-3 whitespace-nowrap overflow-visible min-w-[340px]">
+      {currentText}
+      <span className="animate-pulse">|</span>
+    </span>
+  );
+};
 
 export default function AboutSection() {
   return (
     <section
       id="about"
-      className="relative min-h-screen flex items-center justify-center
-        px-5 sm:px-8 md:px-10 py-20"
-      style={{ background: '#0C0C0C' }}
+      className="relative min-h-screen flex items-center justify-center px-5 sm:px-8 md:px-10 py-20 overflow-hidden"
     >
-      {/* Corner decoration images */}
-      {DECORATIONS.map((dec) => (
-        <FadeIn
-          key={dec.alt}
-          delay={dec.fadeDelay}
-          x={dec.fadeX}
-          y={0}
-          duration={0.9}
-          className={`absolute pointer-events-none select-none ${dec.posClass}`}
-        >
-          <img
-            src={dec.src}
-            alt={dec.alt}
-            className={`object-contain ${dec.sizeClass}`}
-            loading="lazy"
-          />
-        </FadeIn>
-      ))}
 
-      {/* Center content */}
-      <div className="flex flex-col items-center text-center
-        gap-10 sm:gap-14 md:gap-16 relative z-10 max-w-3xl">
-        {/* Heading */}
-        <FadeIn delay={0} y={40}>
-          <Shuffle
-            text="About me"
-            shuffleDirection="up"
-            duration={0.4}
-            animationMode="random"
-            shuffleTimes={2}
-            ease="power3.out"
-            stagger={0.03}
-            tag="h2"
-            className="font-black uppercase leading-none tracking-tight"
-            style={{ fontSize: 'clamp(3rem, 12vw, 160px)', color: '#D7E2EA' }}
-          />
-        </FadeIn>
+      {/* Content */}
+      <div className="flex flex-col lg:flex-row items-center text-left
+        gap-10 sm:gap-14 lg:gap-20 relative z-10 max-w-7xl w-full justify-between">
 
-        {/* Animated paragraph */}
-        <div className="flex flex-col items-center gap-16 sm:gap-20 md:gap-24">
-          <AnimatedText
-            text={ABOUT_TEXT}
-            className="text-[#D7E2EA] font-medium leading-relaxed max-w-[560px]"
-          />
+        {/* Left text column */}
+        <div className="flex flex-col items-start gap-8 max-w-2xl">
 
-          <ContactButton href="#contact" />
+          {/* Header area */}
+          <div className="flex flex-col items-start">
+
+
+            <FadeIn delay={0.1} y={30} className="overflow-hidden w-full">
+              <h2
+                className="hero-heading font-black uppercase leading-[0.8] tracking-tighter select-none whitespace-nowrap"
+                style={{
+                  fontSize: 'clamp(2.5rem, 8vw, 8rem)',
+                  display: 'inline-block',
+                  paddingBottom: '10px'
+                }}
+              >
+                ABOUT ME
+              </h2>
+            </FadeIn>
+
+            <FadeIn delay={0.2} y={30} className="mt-8 flex flex-col gap-1">
+              <h3 className="text-white/95 text-4xl sm:text-5xl font-black font-sans tracking-tighter drop-shadow-lg">
+                Gaddanti Sai Saran
+              </h3>
+
+              <div className="flex items-center gap-2 mt-3 mb-2 px-4 py-1.5 bg-[#0a0b0e]/80 border border-cyan-500/30 rounded-full w-fit backdrop-blur-md shadow-[0_0_15px_rgba(34,211,238,0.15)]">
+                <div className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_10px_rgba(34,211,238,1)]" />
+                <span className="text-cyan-400 text-xs font-bold tracking-[0.15em] uppercase">Building AI Products</span>
+              </div>
+
+              <Typewriter />
+            </FadeIn>
+          </div>
+
+          {/* Paragraph */}
+          <FadeIn delay={0.3} y={30}>
+            <p className="text-white/80 font-normal leading-[1.9] max-w-[580px] text-lg sm:text-[19px] mt-2">
+              I'm Gaddanti Sai Saran, a Computer Science student specializing in{" "}
+              <span className="text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.6)] font-bold">AI & Future Technologies</span>{" "}
+              at SRM University AP.
+              <br /><br />
+              I build intelligent{" "}
+              <span className="text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.6)] font-bold">AI systems</span>, scalable{" "}
+              <span className="text-cyan-400 drop-shadow-[0_0_10px_rgba(34,211,238,0.6)] font-bold">full-stack applications</span>,
+              and innovative digital products that solve real-world problems.
+            </p>
+          </FadeIn>
+
+          {/* Info Grid */}
+          <FadeIn delay={0.4} y={30} className="w-full mt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-8">
+              {/* Item 1 */}
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-black/40 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(34,211,238,0.1)]">
+                  <MapPin className="text-cyan-400 w-5 h-5 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-gray-400 text-[10px] font-bold tracking-widest uppercase mb-1">Location</span>
+                  <span className="text-white/95 font-semibold text-sm sm:text-base tracking-wide">Vijayawada, India</span>
+                </div>
+              </div>
+
+              {/* Item 2 */}
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-black/40 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(34,211,238,0.1)]">
+                  <GraduationCap className="text-cyan-400 w-5 h-5 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-gray-400 text-[10px] font-bold tracking-widest uppercase mb-1">Education</span>
+                  <span className="text-white/95 font-semibold text-sm sm:text-base tracking-wide">B.Tech CS (2028)</span>
+                </div>
+              </div>
+
+              {/* Item 3 */}
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-black/40 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(34,211,238,0.1)]">
+                  <Code2 className="text-cyan-400 w-5 h-5 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-gray-400 text-[10px] font-bold tracking-widest uppercase mb-1">Focus</span>
+                  <span className="text-white/95 font-semibold text-sm sm:text-base tracking-wide">AI & Full-Stack</span>
+                </div>
+              </div>
+
+              {/* Item 4 */}
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 rounded-xl bg-black/40 backdrop-blur-sm border border-white/10 flex items-center justify-center shrink-0 shadow-[0_0_15px_rgba(34,211,238,0.1)]">
+                  <Globe className="text-cyan-400 w-5 h-5 drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" />
+                </div>
+                <div className="flex flex-col">
+                  <span className="text-gray-400 text-[10px] font-bold tracking-widest uppercase mb-1">Interests</span>
+                  <span className="text-white/95 font-semibold text-sm sm:text-base tracking-wide">Agentic AI & Web</span>
+                </div>
+              </div>
+            </div>
+          </FadeIn>
         </div>
+
+        {/* Right profile card column */}
+        <FadeIn delay={0.5} y={40} className="w-full h-[400px] sm:h-[600px] lg:h-[750px] max-w-[400px] sm:max-w-[600px] lg:max-w-[700px] lg:mt-0 self-center">
+          <Lanyard
+            position={[0, 0, 12.5]}
+            gravity={[0, -40, 0]}
+            frontImage="/avatar.png"
+            imageFit="cover"
+          />
+        </FadeIn>
       </div>
     </section>
   );

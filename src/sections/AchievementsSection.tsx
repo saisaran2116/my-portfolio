@@ -1,5 +1,4 @@
 import FadeIn from '../components/FadeIn';
-import Shuffle from '../components/Shuffle';
 import ElectricBorder from '../components/ElectricBorder';
 
 interface Achievement {
@@ -51,23 +50,22 @@ export default function AchievementsSection() {
       id="achievements"
       className="relative w-full flex flex-col items-center overflow-hidden
         px-5 sm:px-8 md:px-10 pt-20 sm:pt-24 md:pt-32 pb-20 sm:pb-24"
-      style={{ background: '#0C0C0C' }}
+      style={{ background: 'transparent' }}
     >
-      {/* Heading */}
-      <FadeIn delay={0} y={40}>
-        <Shuffle
-          text="Achievements"
-          shuffleDirection="up"
-          duration={0.4}
-          animationMode="random"
-          shuffleTimes={2}
-          ease="power3.out"
-          stagger={0.03}
-          tag="h2"
-          className="font-black uppercase leading-none tracking-tight text-center mb-16 sm:mb-20 md:mb-24"
-          style={{ fontSize: 'clamp(2.5rem, 10vw, 130px)', color: '#D7E2EA' }}
-        />
-      </FadeIn>
+      <div className="flex items-end justify-center overflow-hidden w-full mb-16 sm:mb-20 md:mb-24">
+        <FadeIn delay={0} y={40} className="w-full flex justify-center">
+          <h2
+            className="hero-heading font-black uppercase leading-[0.8] tracking-tighter select-none"
+            style={{
+              fontSize: 'clamp(2.5rem, 9vw, 9rem)',
+              display: 'inline-block',
+              paddingBottom: '20px'
+            }}
+          >
+            ACHIEVEMENTS
+          </h2>
+        </FadeIn>
+      </div>
 
       <div className="w-full max-w-5xl flex flex-col gap-6 sm:gap-8">
         {ACHIEVEMENTS.map((item, i) => (
@@ -79,7 +77,7 @@ export default function AchievementsSection() {
               borderRadius={24}
               className="w-full"
             >
-              <div 
+              <div
                 className="w-full rounded-[24px] p-6 sm:p-8 md:p-10 flex flex-col sm:flex-row items-start sm:items-center gap-5 sm:gap-8"
                 style={{
                   background: 'linear-gradient(180deg, rgba(20, 20, 20, 0.9) 0%, rgba(10, 10, 10, 0.9) 100%)',
@@ -95,9 +93,9 @@ export default function AchievementsSection() {
                     <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight">
                       {item.title}
                     </h3>
-                    
+
                     {item.repoLink && (
-                      <a 
+                      <a
                         href={item.repoLink}
                         target="_blank"
                         rel="noreferrer"
