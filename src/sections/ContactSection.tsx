@@ -30,13 +30,13 @@ const ContactTerminalWidget = () => {
   }, []);
 
   return (
-    <div className="w-full h-full min-h-[200px] p-6 sm:p-8 rounded-2xl bg-[#0a0b0e]/80 border border-cyan-500/30 backdrop-blur-xl shadow-[inset_0_0_30px_rgba(34,211,238,0.05)] font-mono text-sm sm:text-base flex flex-col">
+    <div className="w-full h-full min-h-[300px] md:min-h-[400px] lg:min-h-full p-5 sm:p-8 rounded-2xl bg-[#0a0b0e]/80 border border-cyan-500/30 backdrop-blur-xl shadow-[inset_0_0_30px_rgba(34,211,238,0.05)] font-mono text-xs sm:text-sm md:text-base lg:text-lg flex flex-col">
       <div className="flex gap-2 mb-6 border-b border-white/5 pb-4">
         <div className="w-3 h-3 rounded-full bg-red-500/80 shadow-[0_0_10px_rgba(239,68,68,0.5)]" />
         <div className="w-3 h-3 rounded-full bg-yellow-500/80 shadow-[0_0_10px_rgba(234,179,8,0.5)]" />
         <div className="w-3 h-3 rounded-full bg-green-500/80 shadow-[0_0_10px_rgba(34,197,94,0.5)]" />
       </div>
-      <div className="flex flex-col gap-3 flex-1">
+      <div className="flex flex-col justify-between flex-1 py-4">
         {lines.map((line, i) => (
           <motion.span
             initial={{ opacity: 0, x: -10 }}
@@ -52,7 +52,7 @@ const ContactTerminalWidget = () => {
           </motion.span>
         ))}
         {lines.length < fullLines.length && (
-          <span className="w-2.5 h-5 bg-cyan-400 animate-pulse inline-block mt-1 shadow-[0_0_8px_rgba(34,211,238,1)]" />
+          <span className="w-2 sm:w-2.5 md:w-3 h-4 sm:h-5 md:h-6 bg-cyan-400 animate-pulse inline-block mt-1 shadow-[0_0_8px_rgba(34,211,238,1)]" />
         )}
       </div>
     </div>
