@@ -41,7 +41,7 @@ const Typewriter = () => {
   }, [currentText, isDeleting, currentRole, typingSpeed]);
 
   return (
-    <span className="text-cyan-400 font-mono text-lg sm:text-[22px] font-bold tracking-tight h-8 block mt-3 whitespace-nowrap overflow-visible min-w-[340px]">
+    <span className="text-cyan-400 font-mono text-lg sm:text-[22px] font-bold tracking-tight h-8 block mt-3 whitespace-nowrap overflow-visible min-w-[280px] sm:min-w-[340px]">
       {currentText}
       <span className="animate-pulse">|</span>
     </span>
