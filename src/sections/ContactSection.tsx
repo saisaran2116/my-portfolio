@@ -61,10 +61,11 @@ const ContactTerminalWidget = () => {
 
 export default function ContactSection() {
   return (
-    <section id="contact" className="relative w-full min-h-screen flex flex-col items-center pt-24 overflow-hidden bg-transparent">
+    <section id="contact" className="relative w-full min-h-screen flex flex-col overflow-hidden bg-transparent">
 
-      {/* ── Heading Area ── */}
-      <div className="flex flex-col items-center w-full px-5 z-20">
+      <div className="flex-1 flex flex-col items-center justify-center w-full pt-16 pb-12 sm:pt-20 sm:pb-16 z-20">
+        {/* ── Heading Area ── */}
+        <div className="flex flex-col items-center w-full px-5">
 
 
         <div className="flex items-end justify-center overflow-hidden w-full">
@@ -93,10 +94,10 @@ export default function ContactSection() {
       </div>
 
       {/* ── 2-Column Dashboard Layout ── */}
-      <div className="w-full max-w-6xl mx-auto px-5 mt-16 flex flex-col lg:flex-row gap-10 lg:gap-16 z-20 flex-1 mb-20">
+        <div className="w-full max-w-6xl mx-auto px-5 mt-10 sm:mt-16 flex flex-col lg:flex-row items-stretch gap-10 lg:gap-16">
 
-        {/* LEFT COLUMN: Status & Links */}
-        <div className="flex flex-col gap-6 w-full lg:w-5/12">
+          {/* LEFT COLUMN: Status & Links */}
+          <div className="flex flex-col justify-center gap-6 w-full lg:w-5/12">
 
           <FadeIn delay={0.3} y={20}>
             <div className="p-6 rounded-2xl bg-[#0a0b0e]/60 border border-cyan-500/20 backdrop-blur-xl shadow-[0_10px_30px_rgba(0,0,0,0.3)] hover:border-cyan-400/50 hover:shadow-[0_0_20px_rgba(34,211,238,0.2)] transition-all duration-300 group">
@@ -163,10 +164,11 @@ export default function ContactSection() {
         </div>
 
         {/* RIGHT COLUMN: Terminal Widget */}
-        <div className="flex flex-col w-full lg:w-7/12 pt-0 lg:pt-8">
-          <FadeIn delay={0.5} y={20}>
-            <ContactTerminalWidget />
-          </FadeIn>
+          <div className="flex flex-col justify-center w-full lg:w-7/12">
+            <FadeIn delay={0.5} y={20} className="h-full w-full flex">
+              <ContactTerminalWidget />
+            </FadeIn>
+          </div>
         </div>
       </div>
 

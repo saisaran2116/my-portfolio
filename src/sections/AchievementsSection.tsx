@@ -31,10 +31,6 @@ const ACHIEVEMENTS: Achievement[] = [
   {
     title: 'Full Stack Development Journey',
     description: 'Completed a 62-hour Full Stack Development course and built production-level web and mobile applications.'
-  },
-  {
-    title: 'AI & Innovation',
-    description: 'Created AI-powered projects using LLMs, AI Agents, Gemini API, and modern software technologies.'
   }
 ];
 
