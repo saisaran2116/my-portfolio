@@ -2,7 +2,7 @@
 
 Gaddanti Sai Saran’s interactive 3D portfolio. Walk through the courtyard and study to browse the portfolio book, explore projects on the desk computer, and interact with the room.
 
-[Open the live portfolio on Vercel](https://saran-courtyard-studio.vercel.app/)
+[Open the live portfolio on Vercel](https://saran-studio.vercel.app/)
 
 ## Explore the studio
 
