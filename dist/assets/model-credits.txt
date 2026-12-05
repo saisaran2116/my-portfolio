@@ -1,0 +1,15 @@
+espresso — Articraft Data, Matt Zhou et al., record rec_espresso_machine_with_articulated_components_d1affe400c354cf58badf430126c3e84, CC BY 4.0; modified: rewritten as a sand3d program
+
+telescope — Articraft Data, Matt Zhou et al., record rec_astronomical_telescope_on_tripod_69dffc7f885d4d14a4d687772fc15a79, CC BY 4.0; modified: rewritten as a sand3d program
+
+camera — Articraft Data, Matt Zhou et al., record rec_camcorder_with_flipout_screen_476b776796ad42299ff6a3411709cde3, CC BY 4.0; modified: rewritten as a sand3d program
+
+metronome — Articraft Data, Matt Zhou et al., record rec_metronome_0c1a6374577843a6b55a7550edb677bb, CC BY 4.0; modified: rewritten as a sand3d program
+
+keepsake — Articraft Data, Matt Zhou et al., record rec_watch_winder_box_with_hinged_lid_f219930dd7e549e89a9029788e23402d, CC BY 4.0; modified: rewritten as a sand3d program
+
+chair — Articraft Data, Matt Zhou et al., record rec_lounge_chair_with_independent_backrest_and_footrest_08e8a7ea80a7480a8eea2f0a7856d11c, CC BY 4.0; modified: rewritten as a sand3d program
+
+Source: https://huggingface.co/datasets/Sandflow/sand3d-articraft/tree/1d07bdac8b8206556ad506d10872ed23e702e37c
+Licence: https://creativecommons.org/licenses/by/4.0/
+Converted to GLB, resized and animated for Courtyard House. The chair was refinished with olive fabric, walnut grain and aged bronze hardware.

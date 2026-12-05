@@ -1,38 +1,19 @@
 {
-  "name": "bb",
-  "private": true,
-  "version": "0.0.0",
-  "type": "module",
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "build": "node prepare.mjs",
+    "start": "npm run build && node server.mjs"
   },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
   "dependencies": {
-    "@gsap/react": "^2.1.2",
-    "@react-three/drei": "^10.7.7",
-    "@react-three/fiber": "^9.6.1",
-    "@react-three/rapier": "^2.2.0",
-    "framer-motion": "^12.42.2",
-    "gsap": "^3.15.0",
-    "lucide-react": "^1.24.0",
-    "meshline": "^3.3.1",
-    "ogl": "^1.0.11",
-    "react": "^19.2.7",
-    "react-dom": "^19.2.7",
-    "three": "^0.185.1"
-  },
-  "devDependencies": {
-    "@types/node": "^24.13.2",
-    "@types/react": "^19.2.17",
-    "@types/react-dom": "^19.2.3",
-    "@vitejs/plugin-react": "^6.0.3",
-    "autoprefixer": "^10.5.2",
-    "oxlint": "^1.71.0",
-    "postcss": "^8.5.16",
-    "tailwindcss": "^3.4.1",
-    "typescript": "~6.0.2",
-    "vite": "^8.1.1"
+    "daisyui": "https://registry.npmjs.org/daisyui/-/daisyui-5.7.50.tgz",
+    "three": "https://registry.npmjs.org/three/-/three-0.185.1.tgz"
   }
 }

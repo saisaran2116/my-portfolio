@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Courtyard House — Gaddanti Sai Saran</title>
+  <meta name="description" content="Explore Gaddanti Sai Saran’s interactive home studio and read his software development portfolio.">
+  <link rel="stylesheet" href="./vendor/daisyui.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Space+Mono&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div id="stage"><canvas id="world" tabindex="0" aria-label="Interactive 3D courtyard and study. Drag or use the arrow keys to look around. Press Enter to interact at the center of the view."></canvas></div>
+  <header class="studio-header"><nav aria-label="Studio navigation"><button class="btn text-action" id="browse-work" aria-label="Projects" aria-haspopup="dialog">Projects</button><button class="btn text-action" id="read-portfolio" aria-label="Portfolio book" >Book</button></nav></header>
+  <nav class="travel" aria-label="Door"><button class="btn text-action" id="enter" aria-label="Enter studio" >Enter studio</button><button class="btn text-action" id="leave" aria-label="Exit studio" >Exit studio</button></nav>
+  <p id="scene-status" class="sr-only" role="status">Opening Courtyard House</p>
+  <nav class="look-guide" aria-label="Walk through the studio">
+    <button class="btn text-action" data-view="book" aria-label="Walk to Portfolio book" aria-pressed="false" title="Portfolio book">Book</button>
+    <button class="btn text-action" data-view="desk" aria-label="Walk to Study computer" aria-pressed="false" title="Study computer">Computer</button>
+    <button class="btn text-action" data-view="window" aria-label="Walk to City window" aria-pressed="false" title="City window">Window</button>
+    <button class="btn text-action" data-view="library" aria-label="Walk to Library" aria-pressed="false" title="Library">Library</button>
+    <button class="btn text-action" id="tour-next" aria-label="Walk to next stop" title="Next stop">Next stop</button>
+  </nav>
+  <button class="btn scene-target" id="fan-control" aria-label="Toggle ceiling fan" aria-pressed="true" hidden></button>
+  <button class="btn scene-target" id="ac-control" aria-label="Toggle air conditioner using the desk remote" aria-pressed="true" hidden></button>
+  <button class="btn scene-target" id="left-cord" aria-label="Pull cord for left entrance lamp" aria-pressed="true" hidden></button>
+  <button class="btn scene-target" id="right-cord" aria-label="Pull cord for right entrance lamp" aria-pressed="true" hidden></button>
+  <button class="btn scene-target" id="book-open" aria-label="Open book" hidden></button>
+  <button class="btn scene-target" id="monitor-projects" aria-label="Use the study computer" aria-haspopup="dialog" hidden></button>
+  <button class="btn scene-target" id="speaker" aria-label="Toggle portrait hologram" aria-pressed="false" hidden></button>
+  <button class="btn scene-target" id="curtain-control" aria-label="Close curtains" hidden></button>
+  <section id="portrait-book" aria-label="Portfolio book" hidden>
+    <div id="book-text"></div>
+    <nav aria-label="Book controls">
+      <button class="btn text-action" id="book-back" aria-label="Previous" >Previous</button>
+      <button class="btn text-action" id="book-close" aria-label="Close book" >Close</button>
+      <button class="btn text-action" id="book-next" aria-label="Next" >Next</button>
+    </nav>
+  </section>
+  <dialog id="selected-work" aria-labelledby="work-title">
+    <div class="work-sheet">
+      <header>
+        <div><p>Gaddanti Sai Saran</p><h2 id="work-title">Selected <em>work</em></h2></div>
+        <form method="dialog"><button class="btn btn-ghost" autofocus>Close</button></form>
+      </header>
+      <article>
+        <h3>CampusHub</h3>
+        <p>I built CampusHub so students can discover events and RSVP in one place. It reads the details from event posters and routes each listing through verification before it goes live.</p>
+        <a class="link" href="https://campus-hub-lilac.vercel.app/" target="_blank" rel="noopener noreferrer">Visit CampusHub</a>
+      </article>
+      <article>
+        <h3>KalCG</h3>
+        <p>I built a semester-by-semester grade tracker for Kalvium students. It calculates CGPA and keeps access within the community. More than 300 community members have used it.</p>
+        <a class="link" href="https://kalcg.netlify.app/" target="_blank" rel="noopener noreferrer">Visit KalCG</a>
+      </article>
+      <article>
+        <h3>Sanjeevan</h3>
+        <p>For this AI-assisted health project, I built the web interface and connected it to the backend services. Our team earned runner-up at the Omnitrix Hackathon.</p>
+        <a class="link" href="https://sanjeevan-omega.vercel.app/" target="_blank" rel="noopener noreferrer">Visit Sanjeevan</a>
+      </article>
+      <footer><a class="link" href="https://github.com/saisaran2116" target="_blank" rel="noopener noreferrer">GitHub</a><a class="link" href="https://linkedin.com/in/sai-saran-gaddanti/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="link" href="mailto:gaddantisaisaran@gmail.com">Email me</a></footer>
+    </div>
+  </dialog>
+<dialog id="computer" aria-label="Study computer"><div class="pc-surface">
+  <div class="pc-apps"><button data-app="projects"><span>Projects</span></button><button data-app="resume"><span>Portfolio</span></button><button data-app="photos"><span>Photos</span></button><button data-app="contact"><span>Contact</span></button></div>
+  <button class="pc-leave" data-command="leave" aria-label="Leave computer">Leave</button>
+  <section class="pc-window" hidden><header><h2></h2><div><button data-command="minimize" aria-label="Minimize window">Minimize</button><button data-command="maximize" aria-label="Maximize window">Maximize</button><button data-command="close" aria-label="Close window">Close</button></div></header><div class="pc-content"></div></section>
+  <section class="pc-start" aria-label="Start menu" hidden><h2>Pinned</h2><div><button data-app="projects"><span>Projects</span></button><button data-app="resume"><span>Portfolio</span></button><button data-app="photos"><span>Photos</span></button><button data-app="contact"><span>Contact</span></button></div></section>
+  <nav class="pc-taskbar" aria-label="Taskbar"><button data-command="start" aria-label="Start" aria-expanded="false">Start</button><button data-app="projects" aria-label="File Explorer">Projects</button><button class="active-task" data-command="restore" hidden></button><time aria-label="India Standard Time"></time></nav>
+  </div></dialog>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+  <script type="module" src="./scene.js"></script>
+</body>
+</html>

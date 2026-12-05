@@ -1,0 +1,56 @@
+[
+  {
+    "name": "espresso",
+    "id": "articraft-rec_espresso_machine_with_articulated_components_d1affe400c354cf58badf430126c3e84",
+    "entry": "single_group_espresso_machine",
+    "attribution": "Articraft Data, Matt Zhou et al., record rec_espresso_machine_with_articulated_components_d1affe400c354cf58badf430126c3e84, CC BY 4.0; modified: rewritten as a sand3d program",
+    "license": "CC-BY-4.0",
+    "program_sha256": "fa81cfb2758a113c5e715bf4a906fc676d72ecfeee1632da51d3c083c9302052",
+    "source": "https://huggingface.co/datasets/Sandflow/sand3d-articraft/tree/1d07bdac8b8206556ad506d10872ed23e702e37c"
+  },
+  {
+    "name": "telescope",
+    "id": "articraft-rec_astronomical_telescope_on_tripod_69dffc7f885d4d14a4d687772fc15a79",
+    "entry": "tabletop_telescope",
+    "attribution": "Articraft Data, Matt Zhou et al., record rec_astronomical_telescope_on_tripod_69dffc7f885d4d14a4d687772fc15a79, CC BY 4.0; modified: rewritten as a sand3d program",
+    "license": "CC-BY-4.0",
+    "program_sha256": "7494cb94a58b2f61a0be9f462076bdc6b204f5be220ff52a8f8697a8ebe217de",
+    "source": "https://huggingface.co/datasets/Sandflow/sand3d-articraft/tree/1d07bdac8b8206556ad506d10872ed23e702e37c"
+  },
+  {
+    "name": "camera",
+    "id": "articraft-rec_camcorder_with_flipout_screen_476b776796ad42299ff6a3411709cde3",
+    "entry": "handheld_camcorder",
+    "attribution": "Articraft Data, Matt Zhou et al., record rec_camcorder_with_flipout_screen_476b776796ad42299ff6a3411709cde3, CC BY 4.0; modified: rewritten as a sand3d program",
+    "license": "CC-BY-4.0",
+    "program_sha256": "80c3e58bb3e20d486c923d63124e7a5e636f7835e67f47c37c155027ec8101e1",
+    "source": "https://huggingface.co/datasets/Sandflow/sand3d-articraft/tree/1d07bdac8b8206556ad506d10872ed23e702e37c"
+  },
+  {
+    "name": "metronome",
+    "id": "articraft-rec_metronome_0c1a6374577843a6b55a7550edb677bb",
+    "entry": "pyramid_metronome",
+    "attribution": "Articraft Data, Matt Zhou et al., record rec_metronome_0c1a6374577843a6b55a7550edb677bb, CC BY 4.0; modified: rewritten as a sand3d program",
+    "license": "CC-BY-4.0",
+    "program_sha256": "305ddd2a3df8d17459bd806d6f379cc68a020fe03d489435e32ecca54839cf84",
+    "source": "https://huggingface.co/datasets/Sandflow/sand3d-articraft/tree/1d07bdac8b8206556ad506d10872ed23e702e37c"
+  },
+  {
+    "name": "keepsake",
+    "id": "articraft-rec_watch_winder_box_with_hinged_lid_f219930dd7e549e89a9029788e23402d",
+    "entry": "watch_winder_presentation_box",
+    "attribution": "Articraft Data, Matt Zhou et al., record rec_watch_winder_box_with_hinged_lid_f219930dd7e549e89a9029788e23402d, CC BY 4.0; modified: rewritten as a sand3d program",
+    "license": "CC-BY-4.0",
+    "program_sha256": "b27f35bd0f74d13b3e222b43bf5797b30e87fb1aacb9918777f95baafa129815",
+    "source": "https://huggingface.co/datasets/Sandflow/sand3d-articraft/tree/1d07bdac8b8206556ad506d10872ed23e702e37c"
+  },
+  {
+    "name": "chair",
+    "id": "articraft-rec_lounge_chair_with_independent_backrest_and_footrest_08e8a7ea80a7480a8eea2f0a7856d11c",
+    "entry": "swivel_lounge_chair",
+    "attribution": "Articraft Data, Matt Zhou et al., record rec_lounge_chair_with_independent_backrest_and_footrest_08e8a7ea80a7480a8eea2f0a7856d11c, CC BY 4.0; modified: rewritten as a sand3d program",
+    "program_sha256": "7437fd76568d785298cacbb8f49956f3f24339ddf538997762e1f3c2b18976f7",
+    "license": "CC-BY-4.0",
+    "source": "https://huggingface.co/datasets/Sandflow/sand3d-articraft/tree/1d07bdac8b8206556ad506d10872ed23e702e37c"
+  }
+]
